@@ -1,0 +1,39 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f2;color:#183b34;font:16px/1.55 system-ui,sans-serif}
+header{border-bottom:1px solid #dce3db;background:#fff}
+main,.bar{width:min(1100px,92%);margin:auto}
+.bar,.brand,.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.bar{height:72px;font-size:14px}
+.brand{font-size:19px;font-weight:750;letter-spacing:-.6px}
+span{color:#5d726d;font-weight:400;font-size:.92em}
+a{color:#176352;text-underline-offset:3px}
+header a{text-decoration:none;font-weight:600}
+.intro{padding:44px 0 30px}
+small{font:700 12px monospace;letter-spacing:1.6px;color:#29715d}
+h1,h2,h3,p,pre{margin:0}
+h1{font-size:clamp(34px,5vw,58px);letter-spacing:-.055em;line-height:1.12;margin:9px 0 12px}
+p,footer{color:#536761}
+.grid,.pair{display:grid;grid-template-columns:45fr 55fr;gap:22px;align-items:start}
+form,section{min-width:0;border-radius:20px;border:1px solid #dae2db;background:white;padding:clamp(18px,3vw,32px);box-shadow:0 5px 18px #22403505}
+h2{font-size:21px;letter-spacing:-.65px}
+label,h3{display:block;font-size:14px;font-weight:650;margin:19px 0 6px}
+input,textarea,select{font:15px/1.5 monospace;width:100%;min-width:0;color:#203b35;padding:10px 12px;border:1px solid #bccbc4;background:#fafbf9;border-radius:9px;display:block;resize:vertical}
+button{border:0;cursor:pointer;background:#eaf2eb;color:#1d604f;border-radius:8px;padding:9px 13px;white-space:nowrap;font:600 13px system-ui}
+button:hover{filter:brightness(.93)}
+.grid p,.privacy,footer{font-size:14px;margin-top:8px}
+.output small{background:#e4f7ca;padding:6px 10px;border-radius:30px}
+#coverage,#error:not(:empty){padding:12px 14px;background:#eff6ee;border-radius:9px;margin:18px 0;overflow-wrap:anywhere}
+.alert,#error{color:#983c0f!important;background:#fff2dc!important}
+.panel{background:#163c36;color:#f4fff9;border-radius:14px;padding:20px}
+.panel button{color:white;background:#31544d}
+pre{margin:18px 0 22px;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.7 monospace}
+#download{color:#173d34;background:#cef38b;width:100%;padding:13px;font-size:15px}
+code{font-size:14px;overflow-wrap:anywhere}
+.output .row+.row{margin-top:7px}
+.output h3{border-top:1px solid #e1e9e4;padding-top:15px}
+#feedback:not(:empty){position:fixed;bottom:20px;right:5%;background:#173d34;color:white;padding:10px 16px;border-radius:10px}
+.privacy{margin:20px 0 32px}
+ol{padding-left:22px;margin-bottom:0}
+li{margin-top:14px}
+footer{padding:18px 0 40px}
+@media(max-width:800px){.grid{grid-template-columns:100%}.intro{padding:28px 0}.brand span{display:none}.pair{gap:10px}h2{font-size:18px}.panel{padding:14px}.row{gap:6px}button{padding:9px}.bar{height:60px}}

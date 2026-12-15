@@ -1,0 +1,7 @@
+# Valoire MTA-STS policy generator
+
+> Browser-only policy generation and comparison of user-supplied MX names. No live verification.
+
+- [Generator and rollout guide](https://dat2503.github.io/mta-sts-policy-generator/)
+- [MTA-STS](https://www.rfc-editor.org/rfc/rfc8461.html)
+- [TLS reporting](https://www.rfc-editor.org/rfc/rfc8460.html)

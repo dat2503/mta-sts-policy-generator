@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dat2503.github.io/mta-sts-policy-generator/sitemap.xml

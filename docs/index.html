@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Generate an MTA-STS policy file and DNS TXT records for MTA-STS and TLS-RPT. Compare MX hostnames locally and plan a testing-first rollout.">
+<title>MTA-STS Policy Generator &amp; TLS-RPT DNS Records | Valoire</title>
+<link rel="canonical" href="https://dat2503.github.io/mta-sts-policy-generator/">
+<meta property="og:url" content="https://dat2503.github.io/mta-sts-policy-generator/">
+<meta property="og:title" content="MTA-STS Policy Generator & TLS-RPT Records">
+<meta property="og:description" content="Build a policy, compare supplied MX hosts and download mta-sts.txt in your browser.">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.mjs"></script>
+</head>
+<body>
+<header><div class="bar"><a class="brand" href="https://tools.valoire.studio/"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#204c42"/><path d="M6 10h20v13H6zm0 0 10 8 10-8" stroke="#d3fa84" fill="none" stroke-width="2"/></svg>Valoire <span>/ Mail tools</span></a><a href="#guide">Rollout guide ↓</a></div></header>
+<main>
+<div class="intro"><small>SMTP TRANSPORT SECURITY</small>
+<h1>MTA-STS policy generator</h1>
+<p>Create a policy file and DNS records for incoming mail. Compare MX coverage before you publish.</p></div>
+<div class="grid">
+<form id="settings" autocomplete="off">
+<div class="row"><h2>Policy settings</h2><button type="button" id="clear">Clear example</button></div>
+<label for="domain">Mail domain</label>
+<input name="domain" id="domain" value="example.com" placeholder="example.com" spellcheck="false">
+<div class="pair"><div><label for="mode">Mode</label><select name="mode" id="mode"><option>testing</option><option>enforce</option><option>none</option></select></div>
+<div><label for="age">Max age (seconds)</label><input name="age" id="age" inputmode="numeric" value="86400"></div></div>
+<p id="warning"></p>
+<div id="inputs">
+<label for="patterns">Allowed MX patterns</label>
+<textarea name="patterns" id="patterns" rows="3" spellcheck="false">mx1.example.com
+mx2.example.com</textarea>
+<p>One host per line or comma. *.example.com matches exactly one label, like mx1.example.com.</p>
+<label for="current">Current MX hosts <span>· optional</span></label>
+<textarea name="current" id="current" rows="2" placeholder="Paste actual hosts without priorities" spellcheck="false"></textarea>
+</div>
+<label for="email">TLS-RPT mailbox <span>· optional</span></label>
+<input id="email" name="email" placeholder="tls@example.com" spellcheck="false">
+<p>Use a mailbox you control. This address will be public in DNS.</p>
+<label for="id">Policy ID</label><div class="row"><input id="id" name="id" maxlength="32"><button type="button" id="renew">Regenerate</button></div>
+<p>Updates when the file changes. Keep the same ID for an unchanged published policy.</p>
+</form>
+<section class="output"><div class="row"><h2>Generated files &amp; DNS</h2><small>LOCAL</small></div>
+<noscript>Enable JavaScript to generate a policy.</noscript>
+<div role="alert" id="error"></div>
+<div id="results" hidden>
+<p id="coverage" role="status"></p>
+<div class="panel"><div class="row"><b>mta-sts.txt</b><button type="button" data-copy="file" aria-label="Copy policy">Copy</button></div><pre id="file"></pre>
+<button id="download">↓ Download mta-sts.txt</button></div>
+<h3>HTTPS location</h3><div class="row"><code id="url"></code><button type="button" data-copy="url" aria-label="Copy URL">Copy</button></div>
+<h3>MTA-STS · TXT</h3><div class="row"><code id="stsHost"></code><button type="button" data-copy="stsHost" aria-label="Copy MTA-STS host">Copy</button></div><div class="row"><code id="sts"></code><button type="button" data-copy="sts" aria-label="Copy MTA-STS value">Copy</button></div>
+<div id="reports" hidden><h3>TLS-RPT · TXT</h3><div class="row"><code id="tlsHost"></code><button type="button" data-copy="tlsHost" aria-label="Copy report host">Copy</button></div><div class="row"><code id="tls"></code><button type="button" data-copy="tls" aria-label="Copy report value">Copy</button></div></div>
+<p>Each TXT pair shows the full name first, then the value. If your DNS provider adds the zone, enter only the prefix.</p>
+<div id="feedback" role="status"></div></div>
+</section></div>
+<p class="privacy">Inputs stay in this tab. No analytics, saved settings or upstream lookups. The hosting service receives ordinary page requests. This tool compares supplied names only and cannot verify DNS, TLS, certificates or publication.</p>
+<section id="guide"><h2>Roll out in testing mode first</h2>
+<ol>
+<li><strong>Inventory every mail exchanger.</strong> Check your <a href="https://tools.valoire.studio/">MX records</a>, including backup servers. Enter ASCII names (use punycode for international domains). Confirm STARTTLS and a publicly trusted, unexpired certificate matching each MX hostname.</li>
+<li><strong>Host the file before announcing it.</strong> Point the mta-sts subdomain to a web server with a valid certificate for that name. Serve the file directly at the generated URL with HTTP 200, text/plain and no redirects. Start with testing and a short cache lifetime like 86400 seconds.</li>
+<li><strong>Publish one TXT record per name.</strong> Include TLS-RPT to request aggregate reports from participating senders. Review failures over representative traffic. Silence alone does not prove success.</li>
+<li><strong>Enforce only after verification.</strong> Upload the new file, then update the TXT ID on every policy change. Allow previous caches to expire before removing old hosts. To withdraw, publish mode none with a new ID and keep serving it through the old max_age.</li>
+</ol></section>
+<footer>Standards · <a href="https://www.rfc-editor.org/rfc/rfc8461.html">RFC 8461</a> · <a href="https://www.rfc-editor.org/rfc/rfc8460.html">RFC 8460</a> &nbsp; / &nbsp; Automating domain checks? <a href="https://api.valoire.studio/">Valoire API ↗</a> · <a href="https://github.com/dat2503/mta-sts-policy-generator">Source</a></footer>
+</main></body></html>
